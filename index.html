@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MongoDB Basic Practice Task</title>
+    <meta
+      name="description"
+      content="MongoDB practice commands for database setup, CRUD operations, query operators, and a library system use case."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="MongoDB Basic Practice Task home">
+        <span class="brand-mark" aria-hidden="true">DB</span>
+        <span>MongoDB Practice</span>
+      </a>
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="#setup">Setup</a>
+        <a href="#crud">CRUD</a>
+        <a href="#operators">Operators</a>
+        <a href="#use-case">Use Case</a>
+        <a href="#outcome">Outcome</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Basic practice worksheet</p>
+          <h1>MongoDB Basic Practice Task</h1>
+          <p class="lede">
+            A compact, Vercel-ready reference covering database setup, insert,
+            read, update, delete, query operators, and a real-world Library
+            System example.
+          </p>
+          <div class="hero-actions" aria-label="Primary actions">
+            <a class="primary-button" href="#setup">Start Practice</a>
+            <a class="secondary-button" href="mongodb-basic-practice.md">Open Document</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="MongoDB collection visual">
+          <div class="database-stack" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="flow">
+            <div class="flow-node">
+              <strong>studentDB</strong>
+              <span>Database</span>
+            </div>
+            <div class="flow-line" aria-hidden="true"></div>
+            <div class="flow-node">
+              <strong>students</strong>
+              <span>Collection</span>
+            </div>
+            <div class="flow-line" aria-hidden="true"></div>
+            <div class="doc-preview">
+              <code>{ name: "Asha", course: "MERN Stack" }</code>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-grid" aria-label="Practice summary">
+        <article>
+          <span>1</span>
+          <h2>Database</h2>
+          <p>Create <code>studentDB</code> and a <code>students</code> collection.</p>
+        </article>
+        <article>
+          <span>2</span>
+          <h2>CRUD</h2>
+          <p>Practice insert, read, update, and delete commands.</p>
+        </article>
+        <article>
+          <span>3</span>
+          <h2>Operators</h2>
+          <p>Try <code>$gt</code>, <code>$lt</code>, <code>$in</code>, <code>$and</code>, <code>$or</code>, and <code>$exists</code>.</p>
+        </article>
+        <article>
+          <span>4</span>
+          <h2>Use Case</h2>
+          <p>Apply MongoDB commands to a small Library System.</p>
+        </article>
+      </section>
+
+      <div class="content-shell">
+        <aside class="side-index" aria-label="Section index">
+          <a href="#setup">Database Setup</a>
+          <a href="#insert">Insert Operations</a>
+          <a href="#read">Read Operations</a>
+          <a href="#update">Update Operations</a>
+          <a href="#delete">Delete Operations</a>
+          <a href="#operators">Query Operators</a>
+          <a href="#use-case">Library System</a>
+          <a href="#outcome">Outcome</a>
+        </aside>
+
+        <div class="lesson">
+          <section class="lesson-section" id="setup">
+            <p class="section-kicker">Task 1</p>
+            <h2>Database &amp; Collection Setup</h2>
+            <p>
+              MongoDB creates a database when the first collection or document is
+              saved. In <code>mongosh</code>, switch to the database first, then
+              create the collection.
+            </p>
+
+            <div class="command-card">
+              <div class="command-head">
+                <h3>Create database and collection</h3>
+                <button type="button" class="copy-button">Copy</button>
+              </div>
+              <pre><code>use studentDB
+db.createCollection("students")
+show collections</code></pre>
+            </div>
+          </section>
+
+          <section class="lesson-section" id="crud">
+            <p class="section-kicker">Tasks 2-5</p>
+            <h2>CRUD Operations</h2>
+
+            <div class="operation-grid" id="insert">
+              <article class="command-card">
+                <div class="command-head">
+                  <h3>Insert one document</h3>
+                  <button type="button" class="copy-button">Copy</button>
+                </div>
+                <pre><code>db.students.insertOne({
+  name: "Asha Sharma",
+  age: 21,
+  course: "MERN Stack",
+  status: "active"
+})</code></pre>
+              </article>
+
+              <article class="command-card">
+                <div class="command-head">
+                  <h3>Insert multiple documents</h3>
+                  <button type="button" class="copy-button">Copy</button>
+                </div>
+                <pre><code>db.students.insertMany([
+  {
+    name: "Rahul Mehta",
+    age: 22,
+    course: "MERN Stack",
+    status: "active"
+  },
+  {
+    name: "Neha Singh",
+    age: 20,
+    course: "Data Analytics",
+    status: "active"
+  },
+  {
+    name: "Karan Patel",
+    age: 24,
+    course: "Python",
+    status: "completed"
+  }
+])</code></pre>
+              </article>
+            </div>
+
+            <div class="operation-grid" id="read">
+              <article class="command-card">
+                <div class="command-head">
+                  <h3>Fetch all documents</h3>
+                  <button type="button" class="copy-button">Copy</button>
+                </div>
+                <pre><code>db.students.find()
+db.students.find().pretty()</code></pre>
+              </article>
+
+              <article class="command-card">
+                <div class="command-head">
+                  <h3>Fetch MERN Stack students</h3>
+                  <button type="button" class="copy-button">Copy</button>
+                </div>
+                <pre><code>db.students.find({ course: "MERN Stack" })</code></pre>
+              </article>
+            </div>
+
+            <div class="operation-grid" id="update">
+              <article class="command-card">
+                <div class="command-head">
+                  <h3>Update one document</h3>
+                  <button type="button" class="copy-button">Copy</button>
+                </div>
+                <pre><code>db.students.updateOne(
+  { name: "Asha Sharma" },
+  { $set: { status: "completed" } }
+)</code></pre>
+              </article>
+
+              <article class="command-card">
+                <div class="command-head">
+                  <h3>Update multiple documents</h3>
+                  <button type="button" class="copy-button">Copy</button>
+                </div>
+                <pre><code>db.students.updateMany(
+  { course: "MERN Stack" },
+  { $set: { status: "in-progress" } }
+)</code></pre>
+              </article>
+            </div>
+
+            <div class="operation-grid" id="delete">
+              <article class="command-card">
+                <div class="command-head">
+                  <h3>Delete one document</h3>
+                  <button type="button" class="copy-button">Copy</button>
+                </div>
+                <pre><code>db.students.deleteOne({ name: "Karan Patel" })</code></pre>
+              </article>
+
+              <article class="command-card danger">
+                <div class="command-head">
+                  <h3>Delete all practice documents</h3>
+                  <button type="button" class="copy-button">Copy</button>
+                </div>
+                <pre><code>db.students.deleteMany({})</code></pre>
+              </article>
+            </div>
+          </section>
+
+          <section class="lesson-section" id="operators">
+            <p class="section-kicker">Task 6</p>
+            <h2>Query Operators</h2>
+            <div class="operator-table" role="table" aria-label="MongoDB query operators">
+              <div role="row" class="table-head">
+                <span role="columnheader">Operator</span>
+                <span role="columnheader">Purpose</span>
+                <span role="columnheader">Example</span>
+              </div>
+              <div role="row">
+                <span role="cell"><code>$gt</code></span>
+                <span role="cell">Greater than</span>
+                <code role="cell">db.students.find({ age: { $gt: 21 } })</code>
+              </div>
+              <div role="row">
+                <span role="cell"><code>$lt</code></span>
+                <span role="cell">Less than</span>
+                <code role="cell">db.students.find({ age: { $lt: 23 } })</code>
+              </div>
+              <div role="row">
+                <span role="cell"><code>$in</code></span>
+                <span role="cell">Match values in a list</span>
+                <code role="cell">db.students.find({ course: { $in: ["MERN Stack", "Python"] } })</code>
+              </div>
+              <div role="row">
+                <span role="cell"><code>$and</code></span>
+                <span role="cell">All conditions must match</span>
+                <code role="cell">db.students.find({ $and: [{ course: "MERN Stack" }, { status: "active" }] })</code>
+              </div>
+              <div role="row">
+                <span role="cell"><code>$or</code></span>
+                <span role="cell">At least one condition must match</span>
+                <code role="cell">db.students.find({ $or: [{ course: "Python" }, { age: { $lt: 21 } }] })</code>
+              </div>
+              <div role="row">
+                <span role="cell"><code>$exists</code></span>
+                <span role="cell">Check if a field is present</span>
+                <code role="cell">db.students.find({ status: { $exists: true } })</code>
+              </div>
+            </div>
+
+            <div class="command-card full-width">
+              <div class="command-head">
+                <h3>Combined operator practice</h3>
+                <button type="button" class="copy-button">Copy</button>
+              </div>
+              <pre><code>db.students.find({
+  $and: [
+    { age: { $gt: 20 } },
+    { course: { $in: ["MERN Stack", "Python"] } },
+    { status: { $exists: true } }
+  ]
+})</code></pre>
+            </div>
+          </section>
+
+          <section class="lesson-section use-case" id="use-case">
+            <p class="section-kicker">Task 7</p>
+            <h2>Real-World Use Case: Library System</h2>
+            <p>
+              A library can store books as documents. Each book has a title,
+              author, category, availability status, and copies count.
+            </p>
+
+            <div class="use-case-layout">
+              <div class="library-panel">
+                <h3>Collection design</h3>
+                <dl>
+                  <div>
+                    <dt>Database</dt>
+                    <dd><code>libraryDB</code></dd>
+                  </div>
+                  <div>
+                    <dt>Collection</dt>
+                    <dd><code>books</code></dd>
+                  </div>
+                  <div>
+                    <dt>Common fields</dt>
+                    <dd><code>title</code>, <code>author</code>, <code>category</code>, <code>available</code>, <code>copies</code></dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="command-card">
+                <div class="command-head">
+                  <h3>Insert library books</h3>
+                  <button type="button" class="copy-button">Copy</button>
+                </div>
+                <pre><code>use libraryDB
+db.books.insertMany([
+  {
+    title: "Clean Code",
+    author: "Robert C. Martin",
+    category: "Programming",
+    available: true,
+    copies: 4
+  },
+  {
+    title: "Atomic Habits",
+    author: "James Clear",
+    category: "Self Help",
+    available: true,
+    copies: 6
+  },
+  {
+    title: "The Pragmatic Programmer",
+    author: "Andrew Hunt",
+    category: "Programming",
+    available: false,
+    copies: 0
+  }
+])</code></pre>
+              </div>
+
+              <div class="command-card">
+                <div class="command-head">
+                  <h3>Update borrowed book</h3>
+                  <button type="button" class="copy-button">Copy</button>
+                </div>
+                <pre><code>db.books.updateOne(
+  { title: "Atomic Habits" },
+  { $set: { copies: 5, available: true } }
+)</code></pre>
+              </div>
+
+              <div class="command-card">
+                <div class="command-head">
+                  <h3>Search available programming books</h3>
+                  <button type="button" class="copy-button">Copy</button>
+                </div>
+                <pre><code>db.books.find({
+  $and: [
+    { category: "Programming" },
+    { available: true },
+    { copies: { $gt: 0 } }
+  ]
+})</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <section class="lesson-section outcome" id="outcome">
+            <p class="section-kicker">Outcome</p>
+            <h2>Submission Ready</h2>
+            <p>
+              This page covers every required command and includes a separate
+              Markdown document for the written task.
+            </p>
+            <div class="outcome-actions">
+              <a class="primary-button" href="mongodb-basic-practice.md">View Markdown Document</a>
+              <a class="secondary-button" href="#top">Back to Top</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>MongoDB Basic Practice Task - static Vercel-ready project.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
